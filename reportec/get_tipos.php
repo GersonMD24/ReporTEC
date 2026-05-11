@@ -1,7 +1,11 @@
 <?php
 include 'conexion.php';
 
-$sql = "SELECT id_tipo, nombre FROM tipo_incidencia";
+$sql = "SELECT t.id_tipo, t.nombre, t.descripcion, t.id_departamento, d.nombre AS nombre_departamento
+        FROM tipo_incidencia t
+        LEFT JOIN departamento d ON t.id_departamento = d.id_departamento
+        ORDER BY d.nombre ASC, t.nombre ASC";
+
 $result = $conn->query($sql);
 
 $tipos = [];
